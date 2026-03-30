@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧩Sliding Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <main class="game-area">
+            <div class="header-wrapper">
+                <h1 class="neumorphic-text">Sliding Puzzle</h1>
+                <button id="theme-toggle" class="neumorphic-btn" title="Toggle Theme">🌓</button>
+            </div>
+
+            <div class="description">
+                <p>Arrange the tiles in order. Use **Arrow Keys** or **Click** to move.</p>
+            </div>
+
+            <div class="controls">
+                <select id="grid-size" class="neumorphic-select">
+                    <option value="3" selected>3x3 (Easy)</option>
+                    <option value="4">4x4 (Normal)</option>
+                    <option value="5">5x5 (Hard)</option>
+                </select>
+                <button id="start-btn" class="neumorphic-btn">Start New Game</button>
+                <button id="toggle-history" class="neumorphic-btn">📜 Leaderboard</button>
+            </div>
+
+            <div class="info-bar">
+                <div id="status-label">Ready?</div>
+                <div id="timer-label">Time: 0:00</div>
+                <div id="move-label">Moves: 0</div>
+            </div>
+
+            <div id="puzzle-board" class="board-4x4"></div>
+        </main>
+
+        <aside id="leaderboard-sidebar" class="history-sidebar hidden">
+            <div class="sidebar-header">
+                <h2>Top 10: <span id="current-grid-label">4x4</span></h2>
+                <button id="close-history" class="close-btn">&times;</button>
+            </div>
+            <div id="history-list">
+                </div>
+        </aside>
+    </div>
+
+    <div id="winner-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2 id="winner-title">YOU WIN! 🎉</h2>
+            <p id="winner-stats"></p>
+            
+            <div class="name-input-group">
+                <label for="player-name">Enter Name:</label>
+                <input type="text" id="player-name" placeholder="Anonymous" class="neumorphic-input">
+            </div>
+
+            <button id="save-score-btn" class="neumorphic-btn">Save & Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
