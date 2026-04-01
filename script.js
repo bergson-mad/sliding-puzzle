@@ -34,6 +34,7 @@ function initGame() {
 
 function resetStats() {
     clearInterval(timerInterval);
+    timerInterval = null;
     seconds = 0;
     moveCount = 0;
     // Inside initGame or resetStats
@@ -94,6 +95,12 @@ function renderBoard() {
 }
 
 function moveTile(index) {
+    // 🛡️ The Gatekeeper: If the timer isn't running, don't allow moves!
+    if (timerInterval === null) {
+        statusLabel.innerText = "⚠️ Click 'Start New Game' first!";
+        return; 
+    }
+
     if (getNeighbors(emptyIndex).includes(index)) {
         [tiles[index], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[index]];
         emptyIndex = index;
@@ -204,6 +211,18 @@ document.getElementById('close-history').addEventListener('click', () => {
     document.getElementById('leaderboard-sidebar').classList.add('hidden');
 });
 
+document.getElementById('clear-history-btn').addEventListener('click', () => {
+    // 🛡️ Safety first: Ask before deleting everything!
+    const confirmClear = confirm("Are you sure you want to delete all leaderboard records? This cannot be undone! 😱");
+    
+    if (confirmClear) {
+        localStorage.removeItem(STORAGE_KEY); //
+        updateLeaderboardView(); // Refresh the list immediately
+        alert("Leaderboard cleared! 🧹");
+    }
+});
+
+
 themeToggle.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
     
@@ -223,6 +242,9 @@ if (localStorage.getItem('theme') === 'dark') {
 document.addEventListener('keydown', (event) => {
     // Only allow movement if the winner overlay isn't showing
     if (!document.getElementById('winner-overlay').classList.contains('hidden')) return;
+
+    // 🛡️ Block keyboard moves if the game hasn't started
+    if (timerInterval === null) return;
 
     const row = Math.floor(emptyIndex / currentGridSize);
     const col = emptyIndex % currentGridSize;

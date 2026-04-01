@@ -244,3 +244,15 @@ body {
     text-transform: uppercase;
     letter-spacing: 1px;
 }
+
+.danger-text {
+    color: #ff4757 !important; /* A nice "Warning Red" */
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.danger-text:hover {
+    color: #ff6b81 !important;
+    text-shadow: 0 0 5px rgba(255, 71, 87, 0.3);
+}
