@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕹️ Puzzle Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="game-area">
+            <div class="header-wrapper">
+                <h1 class="neumorphic-text">Puzzle Arcade</h1>
+                <button id="theme-toggle" class="neumorphic-btn" title="Toggle Theme">🌓</button>
+            </div>
+
+            <div class="description">
+                <p>Choose your challenge: classic tile logic, detective number hunting, or the legendary Tower of Hanoi. Play anytime, with the same polished style shared across every game.</p>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <div>
+                        <div class="menu-card-icon">🧩</div>
+                        <h2 class="menu-card-title">Sliding Puzzle</h2>
+                    </div>
+                    <p class="menu-card-description">Solve the numbered board by sliding tiles until the grid is arranged in order. Classic puzzle mechanics with leaderboard tracking.</p>
+                    <a class="neumorphic-btn" href="sliding-puzzle-game.html" target="_blank" rel="noopener noreferrer">Play Sliding Puzzle</a>
+                </article>
+
+                <article class="menu-card">
+                    <div>
+                        <div class="menu-card-icon">🎯</div>
+                        <h2 class="menu-card-title">Trap a Number</h2>
+                    </div>
+                    <p class="menu-card-description">Hunt the hidden number with smart range narrowing. Use logic and strategy to trap the target fast.</p>
+                    <a class="neumorphic-btn" href="trap-a-number-game.html" target="_blank" rel="noopener noreferrer">Play Trap a Number</a>
+                </article>
+
+                <article class="menu-card">
+                    <div>
+                        <div class="menu-card-icon">🏛️</div>
+                        <h2 class="menu-card-title">Tower of Hanoi</h2>
+                    </div>
+                    <p class="menu-card-description">Move the full disk stack from source to target under the classic Hanoi rules. Track moves, time, and efficiency.</p>
+                    <a class="neumorphic-btn" href="tower-of-hanoi.html" target="_blank" rel="noopener noreferrer">Play Tower of Hanoi</a>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Trap a Number</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="game-area">
+            <div class="header-wrapper">
+                <h1 class="neumorphic-text">Trap a Number</h1>
+                <button id="theme-toggle" class="neumorphic-btn" title="Toggle Theme">🌓</button>
+            </div>
+
+            <div class="description">
+                <p>Trap the hidden number by narrowing the safe range. Don’t hit the target — if you do, the game is over.</p>
+            </div>
+
+            <div class="controls">
+                <select id="difficulty-select" class="neumorphic-select">
+                    <option value="10">Tutorial (1–10)</option>
+                    <option value="100" selected>Field Agent (1–100)</option>
+                    <option value="1000">System Analyst (1–1,000)</option>
+                    <option value="100000">Master Infiltrator (1–100,000)</option>
+                    <option value="1000000">Ghost in the Machine (1–1,000,000)</option>
+                </select>
+                <button id="start-btn" class="neumorphic-btn">Start Hunt</button>
+                <button id="toggle-history" class="neumorphic-btn">📜 Leaderboard</button>
+            </div>
+
+            <div class="info-bar">
+                <div id="status-label" class="status-badge">Status: Ready</div>
+                <div id="range-label">Range: 1 - 100</div>
+                <div id="timer-label">Time: 0:00</div>
+                <div id="guess-label">Guesses: 0</div>
+            </div>
+
+            <div class="trap-panel">
+                <div class="range-card">
+                    <div class="range-line">
+                        <span>Safe Range</span>
+                        <span id="available-count">100 numbers left</span>
+                    </div>
+                    <div class="range-line">
+                        <div>Low: <strong id="min-value">1</strong></div>
+                        <div>High: <strong id="max-value">100</strong></div>
+                    </div>
+                    <div class="range-bar"><div id="range-progress" class="range-progress"></div></div>
+                </div>
+
+                <div class="guess-card">
+                    <input id="guess-input" class="neumorphic-input" type="number" placeholder="Enter number" disabled>
+                    <button id="shoot-btn" class="neumorphic-btn" disabled>Shoot</button>
+                </div>
+
+                <div class="hint-card">
+                    <p id="hint-message">Choose a difficulty and press "Start Hunt" to generate a hidden target.</p>
+                </div>
+            </div>
+        </main>
+
+        <aside id="leaderboard-sidebar" class="history-sidebar hidden">
+            <div class="sidebar-header">
+                <h2>Top Scores</h2>
+                <button id="close-history" class="close-btn">&times;</button>
+            </div>
+            <div id="history-list"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="clear-history-btn" class="neumorphic-btn danger-text">Clear Leaderboard</button>
+            </div>
+        </aside>
+    </div>
+
+    <div id="result-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2 id="result-title">Ready?</h2>
+            <p id="result-message">Trap the hidden number by narrowing the field.</p>
+            <p id="result-stats"></p>
+
+            <div id="name-group" class="name-input-group hidden">
+                <label for="player-name">Enter Name (optional)</label>
+                <input type="text" id="player-name" class="neumorphic-input" placeholder="Anonymous">
+            </div>
+
+            <button id="result-action-btn" class="neumorphic-btn">Continue</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

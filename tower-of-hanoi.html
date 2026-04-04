@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ Tower of Hanoi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="game-area">
+            <div class="header-wrapper">
+                <h1 class="neumorphic-text">🏛️ Tower of Hanoi</h1>
+                <button id="theme-toggle" class="neumorphic-btn" title="Toggle Theme">🌓</button>
+            </div>
+
+            <div class="description">
+                <p>Move the disk tower from left to right following the ancient rules. Only move one disk at a time, and never place a larger disk on a smaller one. 🧠</p>
+                <p><strong>Keyboard Controls:</strong> Type disk number (1-5) to select top disk, ←/→ to choose target rod, <strong>Space</strong> to move. Only movable (top) disks can be selected. Press R to restart.</p>
+            </div>
+
+            <div class="controls">
+                <select id="difficulty-select" class="neumorphic-select">
+                    <option value="3" selected>3 Disks (7 optimal moves)</option>
+                    <option value="4">4 Disks (15 optimal moves)</option>
+                    <option value="5">5 Disks (31 optimal moves)</option>
+                </select>
+                <button id="start-btn" class="neumorphic-btn">Start New Game</button>
+                <button id="auto-solve-btn" class="neumorphic-btn auto-solve-btn">🤖 Solve for Me</button>
+                <button id="toggle-history" class="neumorphic-btn">📜 Leaderboard</button>
+            </div>
+
+            <div class="info-bar">
+                <div id="status-label" class="status-badge">Status: Ready</div>
+                <div id="timer-label">Time: 0:00</div>
+                <div id="move-label">Moves: 0</div>
+                <div id="optimal-label">Optimal: 7</div>
+                <div class="efficiency-display">
+                    <div id="efficiency-value" class="stat-value">0%</div>
+                    <div class="stat-label">Efficiency</div>
+                    <div class="efficiency-bar">
+                        <div id="efficiency-fill" class="efficiency-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hanoi-container">
+                <div class="rod" id="rod-0">
+                    <div class="rod-label">Source</div>
+                </div>
+                <div class="rod" id="rod-1">
+                    <div class="rod-label">Auxiliary</div>
+                </div>
+                <div class="rod" id="rod-2">
+                    <div class="rod-label">Target</div>
+                </div>
+            </div>
+        </main>
+
+        <aside id="leaderboard-sidebar" class="history-sidebar hidden">
+            <div class="sidebar-header">
+                <h2>Top Scores</h2>
+                <button id="close-history" class="close-btn">&times;</button>
+            </div>
+            <div id="history-list"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="clear-history-btn" class="neumorphic-btn danger-text">Clear Leaderboard</button>
+            </div>
+        </aside>
+    </div>
+
+    <div id="result-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2 id="result-title">Ready?</h2>
+            <p id="result-message">Move the disks according to the ancient rules.</p>
+            <p id="result-stats"></p>
+
+            <div id="name-group" class="name-input-group hidden">
+                <label for="player-name">Enter Name (optional)</label>
+                <input type="text" id="player-name" class="neumorphic-input" placeholder="Anonymous">
+            </div>
+
+            <button id="result-action-btn" class="neumorphic-btn">Continue</button>
+        </div>
+    </div>
+
+    <div id="auto-solve-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>🤖 Auto-Solve Mode</h2>
+            <p>Watch the optimal solution in action!</p>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button id="confirm-auto-solve" class="neumorphic-btn">Start Animation</button>
+                <button id="cancel-auto-solve" class="neumorphic-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="tower-of-hanoi-script.js"></script>
+</body>
+</html>
